@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="light">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+      }
+    </script>
+    
+    <!-- Font Awesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+    
+    <!-- CSS File -->
+    <link rel="stylesheet" href="assets/css/style.css">
+  </head>
+
+  <body class="min-h-screen bg-[var(--bg-main-light)] dark:bg-[var(--bg-main-dark)] text-[var(--text-primary-light)] dark:text-[var(--text-primary-dark)] transition-colors duration-300">
+
+    <!-- Navbar Container -->
+  <header class="fixed top-0 inset-x-0 z-50 py-4 px-2 flex justify-center items-center">
+    <!-- الحاوية الكبرى (أضفنا flex-wrap لترتيب السطور) -->
+    <div
+      class="w-full lg:w-[100%] max-w-[1000px] bg-[var(--bg-sections-light)] dark:bg-[var(--bg-sections-dark)] backdrop-blur-md border 
+        border-[var(--border-light)] dark:border-[var(--border-dark)] shadow-[0_0_15px_rgba(158,91,110,0.25)] dark:shadow-[0_0_20px_rgba(219,39,119,0.35)] rounded-3xl px-6 py-3 flex flex-wrap items-center justify-between transition-all duration-300">
+
+      <!-- 1. اللوغو: يأخذ الترتيب الأول دائماً -->
+      <a href="#" class="flex items-center order-1">
+        <img src="assets/images/logo.png" alt="Zaiba Logo Light"
+          class="w-28 h-12 dark:hidden object-cover transition-all duration-200" />
+        <img src="assets/images/dark logo.png" alt="Zaiba Logo Dark"
+          class="w-28 h-12 hidden dark:block object-cover transition-all duration-200" />
+      </a>
+
+      <!-- 2. أزرار تسجيل الدخول والثيم: جعلنا ترتيبها الثاني (order-2) لتظل فوق في الهاتف بجانب الزر -->
+      <div class="items-center order-2 md:order-3">
+        <button id="theme-toggle" type="button" class="w-9 h-9 rounded-full flex items-center justify-center bg-[var(--bg-sections-light)] dark:bg-[var(--bg-sections-dark)] border border-gray-200 dark:border-slate-700 
+            shadow-sm hover:scale-110 active:scale-95 transition-all duration-300">
+          <i id="theme-toggle-dark-icon" class="fa-solid fa-moon text-sm text-slate-700 hidden"></i>
+          <i id="theme-toggle-light-icon" class="fa-solid fa-sun text-sm text-amber-400 hidden"></i>
+        </button>
+      </div>
+      <!-- 5. زر Sing Up للشاشات الكبيرة: يظهر فقط في الكمبيوتر على اليمين ويختفي في الهاتف -->
+      <div class="hidden md:block order-4">
+        <a href="login.html" class="btn-vide mt-0">Sing Up
+          <i class="fa-solid fa-house px-2 text-xs"></i>
+        </a>
+      </div>
+      <!-- 3. زر القائمة الثلاث خطوط: يأخذ الترتيب الثالث (order-3) ليكون في أقصى اليمين فوق -->
+      <button id="custom-nav-toggle" type="button"
+        class="w-9 h-9 rounded-full inline-flex items-center justify-center text-sm text-body md:hidden order-3 bg-[var(--bg-sections-light)] dark:bg-[var(--bg-sections-dark)] border
+           border-gray-200 dark:border-slate-700 shadow-sm hover:scale-110 active:scale-95 transition-all duration-300 ease-in-out focus:outline-none"
+        aria-expanded="false">
+        <span class="sr-only">Open main menu</span>
+        <svg class="w-6 h-6" aria-hidden="true" xmlns="http://w3.org" width="24" height="24" fill="none"
+          viewBox="0 0 24 24">
+          <path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="M5 7h14M5 12h14M5 17h14" />
+        </svg>
+      </button>
+
+      <!-- 4. حاوية القائمة: تأخذ الترتيب الرابع (order-4) لتنزل لسطر جديد لوحدها بالكامل بالأسفل عند الفتح -->
+      <div
+        class="text-[var(--text-primary-light)] dark:text-[var(--bg-main-light)] items-center justify-center hidden w-full md:flex md:w-auto order-3 md:order-2"
+        id="custom-nav-menu">
+        <ul
+          class="flex flex-col md:flex-row items-center gap-2 text-sm font-semibold text-[var(--text-primary-light)] dark:text-[var(--text-primary-dark)] mt-4 md:mt-0">
+          <li><a href="#home"
+              class="px-3 py-1.5 rounded-xl hover:text-[var(--primary-light)] dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/10 active:scale-95 transition-all duration-200 inline-block">Home</a>
+          </li>
+          <li><a href="services/services.html"
+              class="px-3 py-1.5 rounded-xl hover:text-[var(--primary-light)] dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/10 active:scale-95 transition-all duration-200 inline-block">Services</a>
+          </li>
+          <li><a href="AboutUs.html"
+              class="px-3 py-1.5 rounded-xl hover:text-[var(--primary-light)] dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/10 active:scale-95 transition-all duration-200 inline-block">About
+              Us</a></li>
+          <li><a href="services/select-doctor.html"
+              class="px-3 py-1.5 rounded-xl hover:text-[var(--primary-light)] dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/10 active:scale-95 transition-all duration-200 inline-block">Doctors</a>
+          </li>
+          <li><a href="blogs.html"
+              class="px-3 py-1.5 rounded-xl hover:text-[var(--primary-light)] dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/10 active:scale-95 transition-all duration-200 inline-block">Blogs</a>
+          </li>
+          <li class="relative group">
+            <button
+              class="px-3 py-1.5 rounded-xl hover:text-[var(--primary-light)] dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/10 transition-all duration-200 flex items-center gap-1.5">
+              <span>Pages</span>
+              <i class="fa-solid fa-chevron-down text-xs transition-transform duration-200 group-hover:rotate-180"></i>
+            </button>
+            <div
+              class="absolute top-full left-0 mt-2 w-44 bg-[var(--bg-cards-light)] dark:bg-[var(--bg-cards-dark)] border border-[var(--border-light)] dark:border-[var(--border-dark)] rounded-2xl shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 transform translate-y-2 group-hover:translate-y-0 p-2 z-50">
+              <a href="piercing.html"
+                class="block px-3.5 py-2 rounded-xl text-[var(--text-primary-light)] dark:text-[var(--text-primary-dark)] hover:bg-black/5 dark:hover:bg-white/10 hover:translate-x-1 transition-all text-xs font-medium">Piercing</a>
+              <a href="#testimonials"
+                class="block px-3.5 py-2 rounded-xl text-[var(--text-primary-light)] dark:text-[var(--text-primary-dark)] hover:bg-black/5 dark:hover:bg-white/10 hover:translate-x-1 transition-all text-xs font-medium">Testimonials</a>
+              <a href="gallery.html"
+                class="block px-3.5 py-2 rounded-xl text-[var(--text-primary-light)] dark:text-[var(--text-primary-dark)] hover:bg-black/5 dark:hover:bg-white/10 hover:translate-x-1 transition-all text-xs font-medium">Gallery</a>
+              <a href="#faqs"
+                class="block px-3.5 py-2 rounded-xl text-[var(--text-primary-light)] dark:text-[var(--text-primary-dark)] hover:bg-black/5 dark:hover:bg-white/10 hover:translate-x-1 transition-all text-xs font-medium">FAQs</a>
+            </div>
+          </li>
+          <li><a href="ContactUs.html"
+              class="px-3 py-1.5 rounded-xl hover:text-[var(--primary-light)] dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/10 active:scale-95 transition-all duration-200 inline-block">Contact
+              Us</a></li>
+          <!-- زر Sing Up المخصص للهواتف (يظهر أسفل Contact Us مباشرة ويختفي بالكمبيوتر) -->
+          <li class="md:hidden w-60 mt-1">
+            <a href="login.html" class="btn-vide inline-block w-full text-center">Sing Up
+              <i class="fa-solid fa-house px-2 text-xs"></i>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+  </header>
+
+    <!-- start hero section -->
+    <section class="hero pb-10 pt-40" style="background-image: url('./assets/images/img8.webp'); background-position: center; background-repeat: no-repeat; background-size: cover;">
+      <div class="max-w-[1100px] mx-auto h-[50vh] pb-7 flex md:flex-row relative">
+        <div class="absolute w-full h-full rounded-2xl bg-[#ffffff90] dark:bg-[#222530]"></div>
+        <div class="hero-info z-10 px-9 w-full flex flex-col justify-center">
+          <h1 class="text-[var(--primary-light)] text-4xl text-center md:text-left font-bold dark:text-[var(--text-primary-dark)]" data-aos="zoom-out-down">Get In Touch With Zaiba</h1>
+          <h2 class="py-4 text-[var(--text-secondary-light)] text-xl md:text-2xl text-center md:text-left font-semibold dark:text-[var(--text-secondary-dark)]" data-aos="zoom-out-down">We would love to hear from you. Book your appointment today and take the first step toward your beauty journey</h2>
+        </div>
+      </div>
+    </section>
+    <!-- end hero section -->
+
+    <!--start Contact section -->
+    <section class="py-12 max-w-[1100px] mx-auto px-4">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+    
+        <!-- الجانب الأيمن: بطاقات معلومات الاتصال المباشر -->
+        <div class="space-y-6">
+    
+          <!-- بطاقة الهاتف والواتساب -->
+          <div
+            class="bg-[var(--bg-sections-light)] dark:bg-[var(--bg-sections-dark)] backdrop-blur-md p-6 rounded-2xl shadow-sm flex items-start gap-4">
+            <div class="p-3 bg-[#ff69b4]/10 text-[#9E5B6E] rounded-xl">
+              <!-- أيقونة الهاتف -->
+              <svg xmlns="http://w3.org" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
+                class="w-6 h-6">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.387a12.035 12.035 0 0 1-7.108-7.108c-.145-.44.02-.927.396-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 0 0-1.091-.852H4.5A2.25 2.25 0 0 0 2.25 4.5v2.25Z" />
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-lg font-bold text-[var(--text-primary-light)] dark:text-[var(--bg-main-light)]">Call or
+                WhatsApp Us</h3>
+              <p class="text-sm opacity-80 mt-1 text-[var(--text-primary-light)] dark:text-[var(--bg-main-light)]">+963 9xx
+                xxx xxx</p>
+              <a href="https://wa.me" target="_blank"
+                class="inline-flex items-center gap-2 mt-3 text-sm font-semibold text-[#9E5B6E] hover:underline">
+                Chat Now
+              </a>
+            </div>
+          </div>
+    
+          <!-- بطاقة أوقات العمل -->
+          <div
+            class="bg-[var(--bg-sections-light)] dark:bg-[var(--bg-sections-dark)] backdrop-blur-md p-6 rounded-2xl shadow-sm flex items-start gap-4">
+            <div class="p-3 bg-[#ff69b4]/10 text-[#9E5B6E] rounded-xl">
+              <!-- أيقونة الساعة -->
+              <svg xmlns="http://w3.org" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
+                class="w-6 h-6">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-lg font-bold text-[var(--text-primary-light)] dark:text-[var(--bg-main-light)]">Our Working
+                Hours</h3>
+              <p class="text-sm opacity-80 mt-1 text-[var(--text-primary-light)] dark:text-[var(--bg-main-light)]">Daily
+                from 10:00 AM to 8:00 PM</p>
+              <p class="text-xs text-[#9E5B6E] mt-1 font-medium">Except Sunday</p>
+            </div>
+          </div>
+    
+          <!-- بطاقة العنوان الفيزيائي -->
+          <div
+            class="bg-[var(--bg-sections-light)] dark:bg-[var(--bg-sections-dark)] backdrop-blur-md p-6 rounded-2xl shadow-sm flex items-start gap-4">
+            <div class="p-3 bg-[#ff69b4]/10 text-[#9E5B6E] rounded-xl">
+              <!-- أيقونة الموقع -->
+              <svg xmlns="http://w3.org" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
+                class="w-6 h-6">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" />
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-lg font-bold text-[var(--text-primary-light)] dark:text-[var(--bg-main-light)]">Our Location
+              </h3>
+              <p class="text-sm opacity-80 mt-1 text-[var(--text-primary-light)] dark:text-[var(--bg-main-light)]">Shahbaa
+                District, Aleppo, Syria</p>
+            </div>
+          </div>
+    
+        </div>
+    
+        <!-- الجانب الأيسر: نموذج إرسال الرسالة (Contact Form) -->
+        <div
+          class="bg-[var(--bg-sections-light)] dark:bg-[var(--bg-sections-dark)] backdrop-blur-md p-8 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800">
+          <h3 class="text-xl font-bold mb-6 text-[var(--text-primary-light)] dark:text-[var(--bg-main-light)]">Send Us a
+            Message</h3>
+    
+          <form action="https://formspree.io" method="POST" class="space-y-5">
+    
+            <!-- حقل الاسم -->
+            <div>
+              <label
+                class="block text-sm font-semibold mb-2 text-[var(--text-primary-light)] dark:text-[var(--bg-main-light)]">Your
+                Full Name</label>
+              <input type="text" name="name" required placeholder="John Doe"
+                class="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-[var(--bg-main-dark)] text-[var(--text-primary-light)] dark:text-[var(--bg-main-light)] focus:outline-none focus:border-[#ff69b4] transition">
+            </div>
+    
+            <!-- حقل رقم الهاتف -->
+            <div>
+              <label
+                class="block text-sm font-semibold mb-2 text-[var(--text-primary-light)] dark:text-[var(--bg-main-light)]">Your
+                Phone Number</label>
+              <input type="tel" name="phone" required placeholder="+963 9xx xxx xxx"
+                class="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-[var(--bg-main-dark)] text-[var(--text-primary-light)] dark:text-[var(--bg-main-light)] focus:outline-none focus:border-[#ff69b4] transition">
+            </div>
+    
+            <!-- حقل نص الرسالة أو الخدمة المطلوبة -->
+            <div>
+              <label
+                class="block text-sm font-semibold mb-2 text-[var(--text-primary-light)] dark:text-[var(--bg-main-light)]">Select
+                Service or Message</label>
+              <textarea name="message" rows="4" required placeholder="Write the service you want or your message here..."
+                class="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-[var(--bg-main-dark)] text-[var(--text-primary-light)] dark:text-[var(--bg-main-light)] focus:outline-none focus:border-[#ff69b4] transition resize-none"></textarea>
+            </div>
+    
+            <!-- زر الإرسال السحري -->
+            <button type="submit"
+              class="w-full btn-vide">
+              Send Appointment Request
+            </button>
+    
+          </form>
+        </div>
+    
+      </div>
+    </section>
+    <!--end Contact section -->
+
+
+    <!-- start Loc section -->
+    <section class="max-w-[1100px] mx-auto pb-16">
+      <!-- العنوان الصغير لشد الانتباه والتوجيه -->
+      <div class=" px-4 mb-6">
+        <h2
+          class="text-xl md:text-2xl font-bold text-[var(--text-primary-light)] dark:text-[var(--bg-main-light)] flex items-center gap-2">
+          <!-- أيقونة موقع متحركة أو ثابتة ناعمة -->
+          <svg xmlns="http://w3.org" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"
+            class="w-6 h-6 text-[#9E5B6E]">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" />
+          </svg>
+          Find Us on the Map
+        </h2>
+      </div>
+    
+      <!-- بنر الخريطة الممتد على كامل العرض -->
+      <div class="w-full h-[150px] relative overflow-hidden bg-gray-100 dark:bg-gray-800 shadow-inner">
+        <!-- استبدل الـ src أدناه بالرابط المنسوخ من جوجل مابس إذا أردت تحديد مكان دقيق جداً -->
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d13255.939788404492!2d37.14587751032574!3d36.19958145152226!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x152ff969c0f9e5c1%3A0xc1371e67d3e6d172!2z2YXYsdmD2LIg2KjYp9ix2KjZiiDZhNmE2KrYrNmF2YrZhA!5e0!3m2!1sar!2s!4v1795609279933!5m2!1sar!2s"
+          class="w-full h-full border-0 absolute top-0 left-0 dark:opacity-80 dark:invert-[0.9] dark:hue-rotate-[180deg]"
+          allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin">
+        </iframe>
+        
+      </div>
+    </section>
+    <!-- end Loc section -->
+
+    <!-- Footer Section -->
+    <footer class="w-full mt-20 pt-12 pb-6 px-6 bg-[var(--bg-sections-light)] dark:bg-[var(--bg-sections-dark)] backdrop-blur-md border-t border-[var(--border-light)] dark:border-[var(--border-dark)] shadow-[0_-4px_20px_rgba(158,91,110,0.15)] dark:shadow-[0_-4px_25px_rgba(219,39,119,0.25)] transition-all duration-300">
+      <div class="max-w-[1100px] mx-auto grid grid-cols-1 md:grid-cols-4 gap-10 text-[var(--text-primary-light)] dark:text-[var(--text-primary-dark)]">
+        
+        <!-- Column 1 -->
+        <div class="flex flex-col gap-4">
+          <a href="#" class="inline-block">
+            <img 
+              src="assets/images/logo.png" 
+              alt="ZAAPYA Logo Light" 
+              class="w-28 h-12 dark:hidden  object-cover"
+            />
+            <img 
+              src="assets/images/dark logo.png" 
+              alt="ZAAPYA Logo Dark" 
+              class="w-28 h-12  object-cover hidden dark:block"
+            />
+          </a>
+          <p class="text-sm leading-relaxed text-[var(--text-secondary-light)] dark:text-[var(--text-secondary-dark)]">
+            Providing premium beauty, dental, and aesthetic treatments with high standards of care and modern technology.
+          </p>
+          
+          <!-- Social Media Icons -->
+          <div class="flex items-center gap-3 pt-2">
+            <a href="#" class="w-9 h-9 rounded-full flex items-center justify-center bg-black/5 dark:bg-white/10 hover:bg-[var(--primary-light)] hover:text-white dark:hover:bg-[#DB2777] dark:hover:text-white hover:-translate-y-1 hover:shadow-[0_4px_14px_rgba(158,91,110,0.55)] dark:hover:shadow-[0_4px_14px_rgba(219,39,119,0.6)] transition-all duration-300 shadow-sm">
+              <i class="fa-brands fa-instagram text-base"></i>
+            </a>
+            <a href="#" class="w-9 h-9 rounded-full flex items-center justify-center bg-black/5 dark:bg-white/10 hover:bg-[var(--primary-light)] hover:text-white dark:hover:bg-[#DB2777] dark:hover:text-white hover:-translate-y-1 hover:shadow-[0_4px_14px_rgba(158,91,110,0.55)] dark:hover:shadow-[0_4px_14px_rgba(219,39,119,0.6)] transition-all duration-300 shadow-sm">
+              <i class="fa-brands fa-facebook-f text-base"></i>
+            </a>
+            <a href="#" class="w-9 h-9 rounded-full flex items-center justify-center bg-black/5 dark:bg-white/10 hover:bg-[var(--primary-light)] hover:text-white dark:hover:bg-[#DB2777] dark:hover:text-white hover:-translate-y-1 hover:shadow-[0_4px_14px_rgba(158,91,110,0.55)] dark:hover:shadow-[0_4px_14px_rgba(219,39,119,0.6)] transition-all duration-300 shadow-sm">
+              <i class="fa-brands fa-whatsapp text-base"></i>
+            </a>
+            <a href="#" class="w-9 h-9 rounded-full flex items-center justify-center bg-black/5 dark:bg-white/10 hover:bg-[var(--primary-light)] hover:text-white dark:hover:bg-[#DB2777] dark:hover:text-white hover:-translate-y-1 hover:shadow-[0_4px_14px_rgba(158,91,110,0.55)] dark:hover:shadow-[0_4px_14px_rgba(219,39,119,0.6)] transition-all duration-300 shadow-sm">
+              <i class="fa-brands fa-tiktok text-base"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Column 2-->
+        <div class="flex flex-col gap-3">
+          <h3 class="text-lg font-bold text-[var(--primary-light)] dark:text-[var(--text-titles-dark)] mb-1">
+            Our Services
+          </h3>
+          <ul class="space-y-2.5 text-sm font-medium">
+            <li>
+              <a href="services.html#Filler" class="hover:text-[var(--primary-light)] dark:hover:text-white hover:translate-x-1 inline-block transition-all duration-200">
+                • Filler & Botox
+              </a>
+            </li>
+            <li>
+              <a href="services.html#Advanced" class="hover:text-[var(--primary-light)] dark:hover:text-white hover:translate-x-1 inline-block transition-all duration-200">
+                • Orthodontics
+              </a>
+            </li>
+            <li>
+              <a href="services.html#Cosmetic" class="hover:text-[var(--primary-light)] dark:hover:text-white hover:translate-x-1 inline-block transition-all duration-200">
+                • Cosmetic Dentistry
+              </a>
+            </li>
+            <li>
+              <a href="services.html#Skincare" class="hover:text-[var(--primary-light)] dark:hover:text-white hover:translate-x-1 inline-block transition-all duration-200">
+                • Skincare & Facial
+              </a>
+            </li>
+            <li>
+              <a href="services.html#Nutrition" class="hover:text-[var(--primary-light)] dark:hover:text-white hover:translate-x-1 inline-block transition-all duration-200">
+                • Nutrition &  Dietetics
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Column 3-->
+        <div class="flex flex-col gap-3">
+          <h3 class="text-lg font-bold text-[var(--primary-light)] dark:text-[var(--text-titles-dark)] mb-1">
+            Quick Links
+          </h3>
+          <ul class="space-y-2.5 text-sm font-medium">
+            <li>
+              <a href="#home" class="flex items-center gap-2 hover:text-[var(--primary-light)] dark:hover:text-white hover:translate-x-1 transition-all duration-200">
+                <i class="fa-solid fa-house text-xs text-[var(--primary-light)] dark:text-[#DB2777]"></i>
+                <span>Home</span>
+              </a>
+            </li>
+            <li>
+              <a href="AboutUs.html" class="flex items-center gap-2 hover:text-[var(--primary-light)] dark:hover:text-white hover:translate-x-1 transition-all duration-200">
+                <i class="fa-solid fa-circle-info text-xs text-[var(--primary-light)] dark:text-[#DB2777]"></i>
+                <span>About Us</span>
+              </a>
+            </li>
+            <li>
+              <a href="blogs.html" class="flex items-center gap-2 hover:text-[var(--primary-light)] dark:hover:text-white hover:translate-x-1 transition-all duration-200">
+                <i class="fa-solid fa-newspaper text-xs text-[var(--primary-light)] dark:text-[#DB2777]"></i>
+                <span>Blogs</span>
+              </a>
+            </li>
+            <li>
+              <a href="ContactUs.html" class="flex items-center gap-2 hover:text-[var(--primary-light)] dark:hover:text-white hover:translate-x-1 transition-all duration-200">
+                <i class="fa-solid fa-envelope text-xs text-[var(--primary-light)] dark:text-[#DB2777]"></i>
+                <span>Contact Us</span>
+              </a>
+            </li>
+            <li>
+              <a href="services/select-doctor.html" class="flex items-center gap-2 hover:text-[var(--primary-light)] dark:hover:text-white hover:translate-x-1 transition-all duration-200">
+                <i class="fa-solid fa-user-doctor text-xs text-[var(--primary-light)] dark:text-[#DB2777]"></i>
+                <span>Doctors</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Column 4-->
+        <div class="flex flex-col gap-3">
+          <h3 class="text-lg font-bold text-[var(--primary-light)] dark:text-[var(--text-titles-dark)] mb-1">
+            Working Hours 
+          </h3>
+          <ul class="space-y-2.5 text-sm font-medium">
+            <li>
+              <a href="#home" class="flex items-center gap-2 hover:text-[var(--primary-light)] dark:hover:text-white hover:translate-x-1 transition-all duration-200">
+                <i class="fa-solid fa-house text-xs text-[var(--primary-light)] dark:text-[#DB2777]"></i>
+                <span>Mon-Set: 9:00 AM - 8:00 PM</span>
+              </a>
+            </li>
+            <li>
+              <a href="AboutUs.html" class="flex items-center gap-2 hover:text-[var(--primary-light)] dark:hover:text-white hover:translate-x-1 transition-all duration-200">
+                <i class="fa-solid fa-circle-info text-xs text-[var(--primary-light)] dark:text-[#DB2777]"></i>
+                <span> Sunday: Closed</span>
+              </a>
+            </li>
+            <li>
+              <a href="blogs.html" class="flex items-center gap-2 hover:text-[var(--primary-light)] dark:hover:text-white hover:translate-x-1 transition-all duration-200">
+                <i class="fa-solid fa-newspaper text-xs text-[var(--primary-light)] dark:text-[#DB2777]"></i>
+                <span>+986960802</span>
+              </a>
+            </li>
+            <li>
+              <a href="ContactUs.html" class="flex items-center gap-2 hover:text-[var(--primary-light)] dark:hover:text-white hover:translate-x-1 transition-all duration-200">
+                <i class="fa-solid fa-envelope text-xs text-[var(--primary-light)] dark:text-[#DB2777]"></i>
+                <span>info@Zaiba.com</span>
+              </a>
+            </li>
+            <li>
+              <a href="services/select-doctor.html" class="flex items-center gap-2 hover:text-[var(--primary-light)] dark:hover:text-white hover:translate-x-1 transition-all duration-200">
+                <i class="fa-solid fa-user-doctor text-xs text-[var(--primary-light)] dark:text-[#DB2777]"></i>
+                <span>Doctors</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="max-w-[1100px] mx-auto mt-10 pt-4 border-t border-[var(--border-light)] dark:border-[var(--border-dark)] text-center text-xs text-[var(--text-secondary-light)] dark:text-[var(--text-secondary-dark)]">
+        <p>© 2026 <span class="font-bold text-[var(--primary-light)] dark:text-[var(--text-titles-dark)]">Zaiba</span>. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <script src="assets/js/min.js"></script>
+  </body>
+</html>
+

@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="light">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Select Your Doctor</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+      }
+    </script>
+    
+    <!-- Font Awesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+    
+    <!-- CSS File -->
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  </head>
+
+  <body class="min-h-screen bg-[var(--bg-main-light)] dark:bg-[var(--bg-main-dark)] text-[var(--text-primary-light)] dark:text-[var(--text-primary-dark)] transition-colors duration-300">
+
+  <!-- Navbar Container -->
+  <header class="fixed top-0 inset-x-0 z-50 py-4 px-2 flex justify-center items-center">
+    <!-- الحاوية الكبرى (أضفنا flex-wrap لترتيب السطور) -->
+    <div
+      class="w-full lg:w-[100%] max-w-[1000px] bg-[var(--bg-sections-light)] dark:bg-[var(--bg-sections-dark)] backdrop-blur-md border 
+        border-[var(--border-light)] dark:border-[var(--border-dark)] shadow-[0_0_15px_rgba(158,91,110,0.25)] dark:shadow-[0_0_20px_rgba(219,39,119,0.35)] rounded-3xl px-6 py-3 flex flex-wrap items-center justify-between transition-all duration-300">
+
+      <!-- 1. اللوغو: يأخذ الترتيب الأول دائماً -->
+      <a href="#" class="flex items-center order-1">
+        <img src="../assets/images/logo.png" alt="Zaiba Logo Light"
+          class="w-28 h-12 dark:hidden object-cover transition-all duration-200" />
+        <img src="../assets/images/dark logo.png" alt="Zaiba Logo Dark"
+          class="w-28 h-12 hidden dark:block object-cover transition-all duration-200" />
+      </a>
+
+      <!-- 2. أزرار تسجيل الدخول والثيم: جعلنا ترتيبها الثاني (order-2) لتظل فوق في الهاتف بجانب الزر -->
+      <div class="items-center order-2 md:order-3">
+        <button id="theme-toggle" type="button" class="w-9 h-9 rounded-full flex items-center justify-center bg-[var(--bg-sections-light)] dark:bg-[var(--bg-sections-dark)] border border-gray-200 dark:border-slate-700 
+            shadow-sm hover:scale-110 active:scale-95 transition-all duration-300">
+          <i id="theme-toggle-dark-icon" class="fa-solid fa-moon text-sm text-slate-700 hidden"></i>
+          <i id="theme-toggle-light-icon" class="fa-solid fa-sun text-sm text-amber-400 hidden"></i>
+        </button>
+      </div>
+      <!-- 5. زر Sing Up للشاشات الكبيرة: يظهر فقط في الكمبيوتر على اليمين ويختفي في الهاتف -->
+      <div class="hidden md:block order-4">
+        <a href="../login.html" class="btn-vide mt-0">Sing Up
+          <i class="fa-solid fa-house px-2 text-xs"></i>
+        </a>
+      </div>
+      <!-- 3. زر القائمة الثلاث خطوط: يأخذ الترتيب الثالث (order-3) ليكون في أقصى اليمين فوق -->
+      <button id="custom-nav-toggle" type="button"
+        class="w-9 h-9 rounded-full inline-flex items-center justify-center text-sm text-body md:hidden order-3 bg-[var(--bg-sections-light)] dark:bg-[var(--bg-sections-dark)] border
+           border-gray-200 dark:border-slate-700 shadow-sm hover:scale-110 active:scale-95 transition-all duration-300 ease-in-out focus:outline-none"
+        aria-expanded="false">
+        <span class="sr-only">Open main menu</span>
+        <svg class="w-6 h-6" aria-hidden="true" xmlns="http://w3.org" width="24" height="24" fill="none"
+          viewBox="0 0 24 24">
+          <path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="M5 7h14M5 12h14M5 17h14" />
+        </svg>
+      </button>
+
+      <!-- 4. حاوية القائمة: تأخذ الترتيب الرابع (order-4) لتنزل لسطر جديد لوحدها بالكامل بالأسفل عند الفتح -->
+      <div
+        class="text-[var(--text-primary-light)] dark:text-[var(--bg-main-light)] items-center justify-center hidden w-full md:flex md:w-auto order-3 md:order-2"
+        id="custom-nav-menu">
+        <ul
+          class="flex flex-col md:flex-row items-center gap-2 text-sm font-semibold text-[var(--text-primary-light)] dark:text-[var(--text-primary-dark)] mt-4 md:mt-0">
+          <li><a href="../index.html"
+              class="px-3 py-1.5 rounded-xl hover:text-[var(--primary-light)] dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/10 active:scale-95 transition-all duration-200 inline-block">Home</a>
+          </li>
+          <li><a href="services.html"
+              class="px-3 py-1.5 rounded-xl hover:text-[var(--primary-light)] dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/10 active:scale-95 transition-all duration-200 inline-block">Services</a>
+          </li>
+          <li><a href="../AboutUs.html"
+              class="px-3 py-1.5 rounded-xl hover:text-[var(--primary-light)] dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/10 active:scale-95 transition-all duration-200 inline-block">About
+              Us</a></li>
+          <li><a href="select-doctor.html"
+              class="px-3 py-1.5 rounded-xl hover:text-[var(--primary-light)] dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/10 active:scale-95 transition-all duration-200 inline-block">Doctors</a>
+          </li>
+          <li><a href="../blogs.html"
+              class="px-3 py-1.5 rounded-xl hover:text-[var(--primary-light)] dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/10 active:scale-95 transition-all duration-200 inline-block">Blogs</a>
+          </li>
+          <li class="relative group">
+            <button
+              class="px-3 py-1.5 rounded-xl hover:text-[var(--primary-light)] dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/10 transition-all duration-200 flex items-center gap-1.5">
+              <span>Pages</span>
+              <i class="fa-solid fa-chevron-down text-xs transition-transform duration-200 group-hover:rotate-180"></i>
+            </button>
+            <div
+              class="absolute top-full left-0 mt-2 w-44 bg-[var(--bg-cards-light)] dark:bg-[var(--bg-cards-dark)] border border-[var(--border-light)] dark:border-[var(--border-dark)] rounded-2xl shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 transform translate-y-2 group-hover:translate-y-0 p-2 z-50">
+              <a href="../piercing.html"
+                class="block px-3.5 py-2 rounded-xl text-[var(--text-primary-light)] dark:text-[var(--text-primary-dark)] hover:bg-black/5 dark:hover:bg-white/10 hover:translate-x-1 transition-all text-xs font-medium">Piercing</a>
+              <a href="../index.html#testimonials"
+                class="block px-3.5 py-2 rounded-xl text-[var(--text-primary-light)] dark:text-[var(--text-primary-dark)] hover:bg-black/5 dark:hover:bg-white/10 hover:translate-x-1 transition-all text-xs font-medium">Testimonials</a>
+              <a href="../gallery.html"
+                class="block px-3.5 py-2 rounded-xl text-[var(--text-primary-light)] dark:text-[var(--text-primary-dark)] hover:bg-black/5 dark:hover:bg-white/10 hover:translate-x-1 transition-all text-xs font-medium">Gallery</a>
+              <a href="../index.html#faqs"
+                class="block px-3.5 py-2 rounded-xl text-[var(--text-primary-light)] dark:text-[var(--text-primary-dark)] hover:bg-black/5 dark:hover:bg-white/10 hover:translate-x-1 transition-all text-xs font-medium">FAQs</a>
+            </div>
+          </li>
+          <li><a href="../ContactUs.html"
+              class="px-3 py-1.5 rounded-xl hover:text-[var(--primary-light)] dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/10 active:scale-95 transition-all duration-200 inline-block">Contact
+              Us</a></li>
+          <!-- زر Sing Up المخصص للهواتف (يظهر أسفل Contact Us مباشرة ويختفي بالكمبيوتر) -->
+          <li class="md:hidden w-60 mt-1">
+            <a href="../login.html" class="btn-vide inline-block w-full text-center">Sing Up
+              <i class="fa-solid fa-house px-2 text-xs"></i>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+  </header>
+
+    <!-- غلاف الصفحة العلوي (Hero Section) -->
+    <section class="hero pt-40 pb-12">
+        <div class="max-w-[1100px] mx-auto px-4 flex flex-col justify-center items-center text-center" >
+            <!-- العنوان الرئيسي باللون الوردي -->
+            <h1 class="text-[#9E5B6E] text-3xl md:text-4xl font-bold tracking-wide">
+              Select Your Specialist
+            </h1>
+            <!-- الوصف الفرعي المتوافق مع الوضعين -->
+            <p class="text-[var(--text-primary-light)] dark:text-[var(--bg-main-light)] opacity-80 text-base md:text-lg max-w-2xl mt-4 leading-relaxed">
+              Choose from our elite team of certified medical doctors and dental consultants to guide your beauty journey
+            </p>
+        </div>
+    </section>
+
+    <!-- شبكة كروت الأطباء (Doctors Cards Grid) -->
+    <main class="py-12 max-w-[1100px] mx-auto px-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            
+            <!-- الكرت 1: د. سارة الأحمد -->
+            <div class="bg-[var(--bg-sections-light)] dark:bg-[var(--bg-sections-dark)] p-6 rounded-2xl text-center shadow-sm border border-gray-100 dark:border-gray-800 flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1">
+                <div>
+                    <!-- هالة دائرية وردية حول صورة الطبيب -->
+                    <div class="w-32 h-32 mx-auto mb-4 overflow-hidden rounded-full border-4 border-[#9E5B6E]">
+                      <img src="../assets/images/doctor/doc1jfif.jfif" alt="Dr. Sara Al-Ahmed" class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="text-xl font-bold text-[var(--text-primary-light)] dark:text-[var(--bg-main-light)]">Dr. Sara Al-Ahmed</h3>
+                    <p class="text-sm opacity-75 mt-3 text-[var(--text-primary-light)] dark:text-[var(--bg-main-light)] leading-normal">Dermatology & Aesthetic Medicine Specialist</p>
+                </div>
+                <!-- زر الانتقال لصفحة تحديد الوقت الثالثة -->
+                <a href="booking-time.html" class="mt-6 block w-full py-2.5 bg-[#9E5B6E] hover:bg-[#804353] text-white font-bold text-sm rounded-xl shadow-sm transition">
+                    Select Dr. Sara
+                </a>
+            </div>
+
+            <!-- الكرت 2: د. أحمد القاسم -->
+            <div class="bg-[var(--bg-sections-light)] dark:bg-[var(--bg-sections-dark)] p-6 rounded-2xl text-center shadow-sm border border-gray-100 dark:border-gray-800 flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1">
+                <div>
+                    <div class="w-32 h-32 mx-auto mb-4 overflow-hidden rounded-full border-4 border-[#9E5B6E]">
+                        <img src="../assets/images/doctor/doc2jfif.jfif" alt="Dr. Ahmed Al-Qassim" class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="text-xl font-bold text-[var(--text-primary-light)] dark:text-[var(--bg-main-light)]">Dr. Ahmed Al-Qassim</h3>
+                    <p class="text-sm opacity-75 mt-3 text-[var(--text-primary-light)] dark:text-[var(--bg-main-light)] leading-normal">Orthodontics & Invisalign Consultant</p>
+                </div>
+                <a href="booking-time.html" class="mt-6 block w-full py-2.5 bg-[#9E5B6E] hover:bg-[#804353] text-white font-bold text-sm rounded-xl shadow-sm transition">
+                    Select Dr. Ahmed
+                </a>
+            </div>
+
+            <!-- الكرت 3: د. ليلى مراد -->
+            <div class="bg-[var(--bg-sections-light)] dark:bg-[var(--bg-sections-dark)] p-6 rounded-2xl text-center shadow-sm border border-gray-100 dark:border-gray-800 flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1">
+                <div>
+                    <div class="w-32 h-32 mx-auto mb-4 overflow-hidden rounded-full border-4 border-[#9E5B6E]">
+                        <img src="../assets/images/doctor/doc7.jfif" alt="Dr. Layla Murad" class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="text-xl font-bold text-[var(--text-primary-light)] dark:text-[var(--bg-main-light)]">Dr. Layla Murad</h3>
+                    <p class="text-sm opacity-75 mt-3 text-[var(--text-primary-light)] dark:text-[var(--bg-main-light)] leading-normal">Cosmetic Dentistry & Smile Design Expert</p>
+                </div>
+                <a href="booking-time.html" class="mt-6 block w-full py-2.5 bg-[#9E5B6E] hover:bg-[#804353] text-white font-bold text-sm rounded-xl shadow-sm transition">
+                    Select Dr. Layla
+                </a>
+            </div>
+
+            <!-- الكرت 4: د. كريم المنصور -->
+            <div class="bg-[var(--bg-sections-light)] dark:bg-[var(--bg-sections-dark)] p-6 rounded-2xl text-center shadow-sm border border-gray-100 dark:border-gray-800 flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1">
+                <div>
+                    <div class="w-32 h-32 mx-auto mb-4 overflow-hidden rounded-full border-4 border-[#9E5B6E]">
+                        <img src="../assets/images/doctor/doc3.jfif" alt="Dr. Kareem Al-Mansour" class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="text-xl font-bold text-[var(--text-primary-light)] dark:text-[var(--bg-main-light)]">Dr. Kareem Al-Mansour</h3>
+                    <p class="text-sm opacity-75 mt-3 text-[var(--text-primary-light)] dark:text-[var(--bg-main-light)] leading-normal">Clinical Nutrition & Weight Management Consultant</p>
+                </div>
+                <a href="booking-time.html" class="mt-6 block w-full py-2.5 bg-[#9E5B6E] hover:bg-[#804353] text-white font-bold text-sm rounded-xl shadow-sm transition">
+                  Select Dr. Kareem
+                </a>
+            </div>
+            <!-- الكرت 1: د. سارة الأحمد -->
+            <div class="bg-[var(--bg-sections-light)] dark:bg-[var(--bg-sections-dark)] p-6 rounded-2xl text-center shadow-sm border border-gray-100 dark:border-gray-800 flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1">
+                <div>
+                    <!-- هالة دائرية وردية حول صورة الطبيب -->
+                    <div class="w-32 h-32 mx-auto mb-4 overflow-hidden rounded-full border-4 border-[#9E5B6E]">
+                      <img src="../assets/images/doctor/doc8.jfif" alt="Dr. Sara Al-Ahmed" class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="text-xl font-bold text-[var(--text-primary-light)] dark:text-[var(--bg-main-light)]">Dr. Sara Al-Ahmed</h3>
+                    <p class="text-sm opacity-75 mt-3 text-[var(--text-primary-light)] dark:text-[var(--bg-main-light)] leading-normal">Dermatology & Aesthetic Medicine Specialist</p>
+                </div>
+                <!-- زر الانتقال لصفحة تحديد الوقت الثالثة -->
+                <a href="booking-time.html" class="mt-6 block w-full py-2.5 bg-[#9E5B6E] hover:bg-[#804353] text-white font-bold text-sm rounded-xl shadow-sm transition">
+                    Select Dr. Sara
+                </a>
+            </div>
+
+            <!-- الكرت 2: د. أحمد القاسم -->
+            <div class="bg-[var(--bg-sections-light)] dark:bg-[var(--bg-sections-dark)] p-6 rounded-2xl text-center shadow-sm border border-gray-100 dark:border-gray-800 flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1">
+                <div>
+                    <div class="w-32 h-32 mx-auto mb-4 overflow-hidden rounded-full border-4 border-[#9E5B6E]">
+                        <img src="../assets/images/doctor/doc6.jfif" alt="Dr. Ahmed Al-Qassim" class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="text-xl font-bold text-[var(--text-primary-light)] dark:text-[var(--bg-main-light)]">Dr. Ahmed Al-Qassim</h3>
+                    <p class="text-sm opacity-75 mt-3 text-[var(--text-primary-light)] dark:text-[var(--bg-main-light)] leading-normal">Orthodontics & Invisalign Consultant</p>
+                </div>
+                <a href="booking-time.html" class="mt-6 block w-full py-2.5 bg-[#9E5B6E] hover:bg-[#804353] text-white font-bold text-sm rounded-xl shadow-sm transition">
+                    Select Dr. Ahmed
+                </a>
+            </div>
+
+            <!-- الكرت 3: د. ليلى مراد -->
+            <div class="bg-[var(--bg-sections-light)] dark:bg-[var(--bg-sections-dark)] p-6 rounded-2xl text-center shadow-sm border border-gray-100 dark:border-gray-800 flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1">
+                <div>
+                    <div class="w-32 h-32 mx-auto mb-4 overflow-hidden rounded-full border-4 border-[#9E5B6E]">
+                        <img src="../assets/images/doctor/doc5.jfif" alt="Dr. Layla Murad" class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="text-xl font-bold text-[var(--text-primary-light)] dark:text-[var(--bg-main-light)]">Dr. Layla Murad</h3>
+                    <p class="text-sm opacity-75 mt-3 text-[var(--text-primary-light)] dark:text-[var(--bg-main-light)] leading-normal">Cosmetic Dentistry & Smile Design Expert</p>
+                </div>
+                <a href="booking-time.html" class="mt-6 block w-full py-2.5 bg-[#9E5B6E] hover:bg-[#804353] text-white font-bold text-sm rounded-xl shadow-sm transition">
+                    Select Dr. Layla
+                </a>
+            </div>
+
+            <!-- الكرت 4: د. كريم المنصور -->
+            <div class="bg-[var(--bg-sections-light)] dark:bg-[var(--bg-sections-dark)] p-6 rounded-2xl text-center shadow-sm border border-gray-100 dark:border-gray-800 flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1">
+                <div>
+                    <div class="w-32 h-32 mx-auto mb-4 overflow-hidden rounded-full border-4 border-[#9E5B6E]">
+                        <img src="../assets/images/doctor/doc4.jfif" alt="Dr. Kareem Al-Mansour" class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="text-xl font-bold text-[var(--text-primary-light)] dark:text-[var(--bg-main-light)]">Dr. Kareem Al-Mansour</h3>
+                    <p class="text-sm opacity-75 mt-3 text-[var(--text-primary-light)] dark:text-[var(--bg-main-light)] leading-normal">Clinical Nutrition & Weight Management Consultant</p>
+                </div>
+                <a href="booking-time.html" class="mt-6 block w-full py-2.5 bg-[#9E5B6E] hover:bg-[#804353] text-white font-bold text-sm rounded-xl shadow-sm transition">
+                  Select Dr. Kareem
+                </a>
+            </div>
+
+        </div>
+    </main>
+
+    
+    <!-- Footer Section -->
+    <footer class="w-full mt-20 pt-12 pb-6 px-6 bg-[var(--bg-sections-light)] dark:bg-[var(--bg-sections-dark)] backdrop-blur-md border-t border-[var(--border-light)] dark:border-[var(--border-dark)] shadow-[0_-4px_20px_rgba(158,91,110,0.15)] dark:shadow-[0_-4px_25px_rgba(219,39,119,0.25)] transition-all duration-300">
+      <div class="max-w-[1100px] mx-auto grid grid-cols-1 md:grid-cols-4 gap-10 text-[var(--text-primary-light)] dark:text-[var(--text-primary-dark)]">
+        
+        <!-- Column 1 -->
+        <div class="flex flex-col gap-4">
+          <a href="#" class="inline-block">
+            <img 
+              src="../assets/images/logo.png" 
+              alt="ZAAPYA Logo Light" 
+              class="w-28 h-12 dark:hidden  object-cover"
+            />
+            <img 
+              src="../assets/images/dark logo.png" 
+              alt="ZAAPYA Logo Dark" 
+              class="w-28 h-12  object-cover hidden dark:block"
+            />
+          </a>
+          <p class="text-sm leading-relaxed text-[var(--text-secondary-light)] dark:text-[var(--text-secondary-dark)]">
+            Providing premium beauty, dental, and aesthetic treatments with high standards of care and modern technology.
+          </p>
+          
+          <!-- Social Media Icons -->
+          <div class="flex items-center gap-3 pt-2">
+            <a href="#" class="w-9 h-9 rounded-full flex items-center justify-center bg-black/5 dark:bg-white/10 hover:bg-[var(--primary-light)] hover:text-white dark:hover:bg-[#DB2777] dark:hover:text-white hover:-translate-y-1 hover:shadow-[0_4px_14px_rgba(158,91,110,0.55)] dark:hover:shadow-[0_4px_14px_rgba(219,39,119,0.6)] transition-all duration-300 shadow-sm">
+              <i class="fa-brands fa-instagram text-base"></i>
+            </a>
+            <a href="#" class="w-9 h-9 rounded-full flex items-center justify-center bg-black/5 dark:bg-white/10 hover:bg-[var(--primary-light)] hover:text-white dark:hover:bg-[#DB2777] dark:hover:text-white hover:-translate-y-1 hover:shadow-[0_4px_14px_rgba(158,91,110,0.55)] dark:hover:shadow-[0_4px_14px_rgba(219,39,119,0.6)] transition-all duration-300 shadow-sm">
+              <i class="fa-brands fa-facebook-f text-base"></i>
+            </a>
+            <a href="#" class="w-9 h-9 rounded-full flex items-center justify-center bg-black/5 dark:bg-white/10 hover:bg-[var(--primary-light)] hover:text-white dark:hover:bg-[#DB2777] dark:hover:text-white hover:-translate-y-1 hover:shadow-[0_4px_14px_rgba(158,91,110,0.55)] dark:hover:shadow-[0_4px_14px_rgba(219,39,119,0.6)] transition-all duration-300 shadow-sm">
+              <i class="fa-brands fa-whatsapp text-base"></i>
+            </a>
+            <a href="#" class="w-9 h-9 rounded-full flex items-center justify-center bg-black/5 dark:bg-white/10 hover:bg-[var(--primary-light)] hover:text-white dark:hover:bg-[#DB2777] dark:hover:text-white hover:-translate-y-1 hover:shadow-[0_4px_14px_rgba(158,91,110,0.55)] dark:hover:shadow-[0_4px_14px_rgba(219,39,119,0.6)] transition-all duration-300 shadow-sm">
+              <i class="fa-brands fa-tiktok text-base"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Column 2-->
+        <div class="flex flex-col gap-3">
+          <h3 class="text-lg font-bold text-[var(--primary-light)] dark:text-[var(--text-titles-dark)] mb-1">
+            Our Services
+          </h3>
+          <ul class="space-y-2.5 text-sm font-medium">
+            <li>
+              <a href="services.html#Filler" class="hover:text-[var(--primary-light)] dark:hover:text-white hover:translate-x-1 inline-block transition-all duration-200">
+                • Filler & Botox
+              </a>
+            </li>
+            <li>
+              <a href="services.html#Advanced" class="hover:text-[var(--primary-light)] dark:hover:text-white hover:translate-x-1 inline-block transition-all duration-200">
+                • Orthodontics
+              </a>
+            </li>
+            <li>
+              <a href="services.html#Cosmetic" class="hover:text-[var(--primary-light)] dark:hover:text-white hover:translate-x-1 inline-block transition-all duration-200">
+                • Cosmetic Dentistry
+              </a>
+            </li>
+            <li>
+              <a href="services.html#Skincare" class="hover:text-[var(--primary-light)] dark:hover:text-white hover:translate-x-1 inline-block transition-all duration-200">
+                • Skincare & Facial
+              </a>
+            </li>
+            <li>
+              <a href="services.html#Nutrition" class="hover:text-[var(--primary-light)] dark:hover:text-white hover:translate-x-1 inline-block transition-all duration-200">
+                • Nutrition &  Dietetics
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Column 3-->
+        <div class="flex flex-col gap-3">
+          <h3 class="text-lg font-bold text-[var(--primary-light)] dark:text-[var(--text-titles-dark)] mb-1">
+            Quick Links
+          </h3>
+          <ul class="space-y-2.5 text-sm font-medium">
+            <li>
+              <a href="#home" class="flex items-center gap-2 hover:text-[var(--primary-light)] dark:hover:text-white hover:translate-x-1 transition-all duration-200">
+                <i class="fa-solid fa-house text-xs text-[var(--primary-light)] dark:text-[#DB2777]"></i>
+                <span>Home</span>
+              </a>
+            </li>
+            <li>
+              <a href="../AboutUs.html" class="flex items-center gap-2 hover:text-[var(--primary-light)] dark:hover:text-white hover:translate-x-1 transition-all duration-200">
+                <i class="fa-solid fa-circle-info text-xs text-[var(--primary-light)] dark:text-[#DB2777]"></i>
+                <span>About Us</span>
+              </a>
+            </li>
+            <li>
+              <a href="../blogs.html" class="flex items-center gap-2 hover:text-[var(--primary-light)] dark:hover:text-white hover:translate-x-1 transition-all duration-200">
+                <i class="fa-solid fa-newspaper text-xs text-[var(--primary-light)] dark:text-[#DB2777]"></i>
+                <span>Blogs</span>
+              </a>
+            </li>
+            <li>
+              <a href="../ContactUs.html" class="flex items-center gap-2 hover:text-[var(--primary-light)] dark:hover:text-white hover:translate-x-1 transition-all duration-200">
+                <i class="fa-solid fa-envelope text-xs text-[var(--primary-light)] dark:text-[#DB2777]"></i>
+                <span>Contact Us</span>
+              </a>
+            </li>
+            <li>
+              <a href="services/select-doctor.html" class="flex items-center gap-2 hover:text-[var(--primary-light)] dark:hover:text-white hover:translate-x-1 transition-all duration-200">
+                <i class="fa-solid fa-user-doctor text-xs text-[var(--primary-light)] dark:text-[#DB2777]"></i>
+                <span>Doctors</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Column 4-->
+        <div class="flex flex-col gap-3">
+          <h3 class="text-lg font-bold text-[var(--primary-light)] dark:text-[var(--text-titles-dark)] mb-1">
+            Working Hours 
+          </h3>
+          <ul class="space-y-2.5 text-sm font-medium">
+            <li>
+              <a href="#home" class="flex items-center gap-2 hover:text-[var(--primary-light)] dark:hover:text-white hover:translate-x-1 transition-all duration-200">
+                <i class="fa-solid fa-house text-xs text-[var(--primary-light)] dark:text-[#DB2777]"></i>
+                <span>Mon-Set: 9:00 AM - 8:00 PM</span>
+              </a>
+            </li>
+            <li>
+              <a href="AboutUs.html" class="flex items-center gap-2 hover:text-[var(--primary-light)] dark:hover:text-white hover:translate-x-1 transition-all duration-200">
+                <i class="fa-solid fa-circle-info text-xs text-[var(--primary-light)] dark:text-[#DB2777]"></i>
+                <span> Sunday: Closed</span>
+              </a>
+            </li>
+            <li>
+              <a href="blogs.html" class="flex items-center gap-2 hover:text-[var(--primary-light)] dark:hover:text-white hover:translate-x-1 transition-all duration-200">
+                <i class="fa-solid fa-newspaper text-xs text-[var(--primary-light)] dark:text-[#DB2777]"></i>
+                <span>+986960802</span>
+              </a>
+            </li>
+            <li>
+              <a href="ContactUs.html" class="flex items-center gap-2 hover:text-[var(--primary-light)] dark:hover:text-white hover:translate-x-1 transition-all duration-200">
+                <i class="fa-solid fa-envelope text-xs text-[var(--primary-light)] dark:text-[#DB2777]"></i>
+                <span>info@Zaiba.com</span>
+              </a>
+            </li>
+            <li>
+              <a href="services/select-doctor.html" class="flex items-center gap-2 hover:text-[var(--primary-light)] dark:hover:text-white hover:translate-x-1 transition-all duration-200">
+                <i class="fa-solid fa-user-doctor text-xs text-[var(--primary-light)] dark:text-[#DB2777]"></i>
+                <span>Doctors</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="max-w-[1100px] mx-auto mt-10 pt-4 border-t border-[var(--border-light)] dark:border-[var(--border-dark)] text-center text-xs text-[var(--text-secondary-light)] dark:text-[var(--text-secondary-dark)]">
+        <p>© 2026 <span class="font-bold text-[var(--primary-light)] dark:text-[var(--text-titles-dark)]">Zaiba</span>. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <script src="../assets/js/min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  </body>
+</html>
+
